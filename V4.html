@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVJT Travel and Tours - V4 PRO</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#f6f8fb;color:#1a2a44}
+  header{background:#0b3d91;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+  .logo{font-size:22px;font-weight:900;line-height:1;cursor:pointer}
+  .logo span{color:#ff8c00}
+  .logo small{font-size:11px;letter-spacing:2px;color:#ffd89b;font-weight:400}
+  nav a{color:#fff;text-decoration:none;margin:0 8px;font-weight:600;font-size:13px}
+  nav a:hover{color:#ff8c00}
+  .btn{background:#ff8c00;color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block}
+  .btn:hover{background:#e67e00}
+  .btn-blue{background:#0b3d91}.btn-green{background:#00a651}.btn-white{background:#fff;color:#0b3d91}
+  /* PROMO BAR */
+  .promo-bar{background:linear-gradient(90deg,#ff8c00,#ff2d55);color:#fff;text-align:center;padding:10px 15px;font-weight:700;font-size:14px;position:sticky;top:58px;z-index:99}
+  .promo-bar span{background:#fff;color:#ff2d55;padding:2px 10px;border-radius:20px;margin-left:8px}
+  .hero{background:linear-gradient(rgba(11,61,145,.75),rgba(11,61,145,.55)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600') center/cover;height:560px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+  .hero h1{font-size:52px;line-height:1.1}
+  .hero h1 span{color:#ffb347}
+  .hero p{margin:15px 0 25px;font-size:18px}
+  .badge{background:#ff8c00;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}
+  .countdown{display:flex;gap:10px;justify-content:center;margin:20px 0}
+  .count-box{background:rgba(255,255,255,.2);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:12px 16px;min-width:70px}
+  .count-box b{font-size:26px;display:block}
+  .count-box small{font-size:11px;letter-spacing:1px}
+  .search-box{background:#fff;max-width:950px;margin:-70px auto 0;border-radius:16px;padding:20px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.15);position:relative;z-index:10}
+  .search-box div{flex:1;min-width:160px}
+  .search-box label{font-size:12px;font-weight:700;color:#0b3d91}
+  .search-box input,.search-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:5px}
+  .search-box button{flex:1;min-width:140px;background:#ff8c00;color:#fff;border:none;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+  .section{padding:60px 5%;max-width:1200px;margin:auto}
+  .section h2{text-align:center;font-size:32px;color:#0b3d91}
+  .section p.sub{text-align:center;color:#666;margin:10px 0 30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:#fff;border-radius:16px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.08);text-align:center;position:relative;overflow:hidden}
+  .card .icon{font-size:42px}
+  .card h3{margin:12px 0 8px;color:#0b3d91}
+  .card p{font-size:14px;color:#555;line-height:1.5}
+  .popular{border:2px solid #ff8c00}
+  .tag{position:absolute;top:0;right:0;background:#ff8c00;color:#fff;padding:6px 12px;font-size:12px;font-weight:800;border-bottom-left-radius:12px}
+  .price{font-size:28px;font-weight:900;color:#0b3d91;margin:10px 0}
+  .price small{font-size:13px;color:#888;font-weight:400}
+  .old-price{text-decoration:line-through;color:#999;font-size:16px;font-weight:400}
+  ul.list{text-align:left;list-style:none;font-size:14px;color:#444;line-height:2}
+  ul.list li:before{content:"✅ "}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+  th{background:#0b3d91;color:#fff;padding:14px;text-align:left;font-size:14px}
+  td{padding:13px 14px;border-bottom:1px solid #eee;font-size:14px}
+  .price-tag{font-weight:800;color:#ff8c00}
+  .testi{background:#fff;border-radius:16px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+  .testi .stars{color:#ffb800;font-size:18px}
+  .testi p{font-size:14px;color:#555;line-height:1.6;margin:10px 0}
+  .avatar{width:45px;height:45px;border-radius:50%;background:#0b3d91;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;float:left;margin-right:12px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .gallery div{height:200px;border-radius:14px;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer}
+  .gallery div span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;padding:30px 12px 12px;font-weight:700;font-size:14px}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .pay-card{background:#fff;border-radius:16px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.08);text-align:center}
+  .pay-card.gc{border:2px solid #007dfe}.pay-card.bank{border:2px solid #00a651}
+  .booking{background:#0b3d91;color:#fff;border-radius:20px;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+  .booking h2{color:#fff;text-align:left}
+  .booking input,.booking select{width:100%;padding:12px;border-radius:10px;border:none;margin-top:6px;margin-bottom:12px}
+  .booking label{font-size:13px;font-weight:700}
+  .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:30px;position:relative}
+  .close{position:absolute;top:15px;right:18px;font-size:26px;cursor:pointer}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin:20px 0}
+  .stat{background:#f0f5ff;border-radius:14px;padding:20px;text-align:center}
+  .stat b{font-size:28px;color:#0b3d91;display:block}.stat span{font-size:12px;color:#666}
+  .badge-status{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .pending{background:#fff3cd;color:#856404}.confirmed{background:#d4edda;color:#155724}.paid{background:#cce5ff;color:#004085}
+  /* LIVE CHAT */
+  .chat-btn{position:fixed;bottom:20px;right:20px;background:#0b3d91;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.3);z-index:300}
+  .chat-btn .dot{position:absolute;top:2px;right:2px;background:#25D366;width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+  .chat-box{position:fixed;bottom:95px;right:20px;width:340px;max-width:calc(100vw - 40px);background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:300;display:none;overflow:hidden}
+  .chat-box.open{display:block}
+  .chat-header{background:#0b3d91;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chat-header .ava{width:38px;height:38px;background:#ff8c00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .chat-body{height:300px;overflow-y:auto;padding:15px;background:#f6f8fb}
+  .msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;margin-bottom:10px}
+  .msg.bot{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);border-bottom-left-radius:4px}
+  .msg.user{background:#0b3d91;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .msg small{display:block;font-size:11px;opacity:.7;margin-top:4px}
+  .chat-input{display:flex;padding:10px;gap:8px;border-top:1px solid #eee}
+  .chat-input input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px;outline:none}
+  .chat-input button{background:#0b3d91;color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px}
+  .quick-btns{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px}
+  .quick-btns button{background:#eef2ff;border:1px solid #dbe4ff;color:#0b3d91;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer;font-weight:600}
+  /* LANG TOGGLE */
+  .lang-toggle{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+  footer{background:#071f4a;color:#fff;text-align:center;padding:30px 20px}
+  @media(max-width:768px){.hero h1{font-size:34px}.booking,.pay-grid{grid-template-columns:1fr}nav{display:none}.promo-bar{top:56px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">MVJT <span>TRAVEL AND TOURS</span><br><small>ONLINE BOOKING • V4 PRO</small></div>
+  <nav><a href="#services" data-en="Services" data-tl="Serbisyo">Services</a><a href="#packages" data-en="Packages" data-tl="Packages">Packages</a><a href="#prices" data-en="Price List" data-tl="Price List">Price List</a><a href="#gallery" data-en="Gallery" data-tl="Gallery">Gallery</a><a href="#reviews" data-en="Reviews" data-tl="Reviews">Reviews</a><a href="#payment" data-en="Payment" data-tl="Bayad">Payment</a></nav>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="lang-toggle" onclick="toggleLang()" id="langBtn">🇵🇭 TAGALOG</button>
+    <a class="btn" href="#booking" data-en="BOOK NOW" data-tl="MAG-BOOK NA">BOOK NOW</a>
+    <button class="btn btn-white" onclick="openAdmin()">🔐 ADMIN</button>
+  </div>
+</header>
+
+<!-- PROMO COUNTDOWN BAR -->
+<div class="promo-bar">
+  🔥 <span data-en="BORACAY SALE! -20% OFF" data-tl="BORACAY SALE! -20% OFF">BORACAY SALE! -20% OFF</span> <span data-en="Ends in:" data-tl="Matatapos sa:">Ends in:</span> <span id="promoCountdown">02 : 14 : 32 : 10</span> <a href="#packages" style="color:#fff;text-decoration:underline" data-en="Claim Now →" data-tl="Kunin Na →">Claim Now →</a>
+</div>
+
+<section class="hero">
+  <div>
+    <span class="badge">⭐ TRUSTED • LEGIT • AFFORDABLE • 1000+ HAPPY TRAVELERS ⭐</span>
+    <h1 style="margin-top:15px" data-en="Explore Boracay & Beyond with MVJT" data-tl="I-explore ang Boracay at iba pa kasama ang MVJT">Explore Boracay<br>& <span>Beyond with MVJT</span></h1>
+    <p data-en="Flight • 2GO • Hotel • Passport • Visa • Insurance - One PM lang!" data-tl="Flight • 2GO • Hotel • Passport • Visa • Insurance - Isang PM lang!">Flight • 2GO • Hotel • Passport • Visa • Insurance - One PM lang!</p>
+    <!-- COUNTDOWN -->
+    <div class="countdown">
+      <div class="count-box"><b id="cdDays">02</b><small data-en="DAYS" data-tl="ARAW">DAYS</small></div>
+      <div class="count-box"><b id="cdHours">14</b><small data-en="HOURS" data-tl="ORAS">HOURS</small></div>
+      <div class="count-box"><b id="cdMins">32</b><small data-en="MINS" data-tl="MINUTO">MINS</small></div>
+      <div class="count-box"><b id="cdSecs">10</b><small data-en="SECS" data-tl="SEGUNDO">SECS</small></div>
+    </div>
+    <p style="font-size:13px;margin-top:-10px" data-en="⏰ Boracay Promo ends soon! Book now before price goes back to normal." data-tl="⏰ Malapit na matapos ang Boracay Promo! Mag-book na bago bumalik sa normal price.">⏰ Boracay Promo ends soon! Book now before price goes back to normal.</p>
+    <a class="btn" href="#booking" data-en="BOOK ONLINE NOW →" data-tl="MAG-BOOK ONLINE NA →">BOOK ONLINE NOW →</a>
+    <a class="btn btn-white" style="margin-left:10px" href="https://m.me/javier.oalgnat.mavick" data-en="MESSAGE US" data-tl="MESSAGE KAMI">MESSAGE US</a>
+    <p style="font-size:13px;margin-top:15px;opacity:.9">📩 FB: Javier Oalgnat Mavick &nbsp;|&nbsp; 📞 09354548739 &nbsp;|&nbsp; 🌐 mvjttravelandtours.com</p>
+  </div>
+</section>
+
+<div class="search-box">
+  <div><label data-en="FROM" data-tl="MULA">FROM</label><input value="Manila"></div>
+  <div><label data-en="TO" data-tl="PAPUNTA">TO</label><select><option>Boracay</option><option>Palawan</option><option>Cebu</option><option>Baguio</option><option>Siargao</option><option>Bohol</option></select></div>
+  <div><label data-en="DATE" data-tl="PETS A">DATE</label><input type="date"></div>
+  <div><label data-en="SERVICE" data-tl="SERBISYO">SERVICE</label><select><option>Flight Booking</option><option>2GO Booking</option><option>Hotel Booking</option><option>Passport Appointment</option><option>Visa Assistance</option><option>Travel Insurance</option></select></div>
+  <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" data-en="SEARCH NOW" data-tl="HANAPIN NA">SEARCH NOW</button>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <h2 data-en="Our Services" data-tl="Aming Serbisyo">Our Services</h2><p class="sub" data-en="All-in-One Travel Services - Fast • Reliable • Hassle-Free" data-tl="All-in-One Travel Services - Mabilis • Maaasahan • Walang Hassle">All-in-One Travel Services - Fast • Reliable • Hassle-Free</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🚢</div><h3>2GO Booking</h3><p data-en="Ferry tickets, schedules, and cabin bookings nationwide." data-tl="Ferry tickets, schedules, at cabin bookings sa buong Pilipinas.">Ferry tickets, schedules, at cabin bookings nationwide.</p><a href="#prices">See Prices →</a></div>
+    <div class="card"><div class="icon">✈️</div><h3>Flight Booking</h3><p data-en="Domestic & International flights. Cebu Pacific, PAL, AirAsia." data-tl="Domestic at International flights. Cebu Pacific, PAL, AirAsia.">Domestic & International flights. Cebu Pacific, PAL, AirAsia.</p><a href="#prices">See Prices →</a></div>
+    <div class="card"><div class="icon">🏨</div><h3>Hotel Booking</h3><p data-en="Hotels, resorts, and stays in Boracay, Palawan, Cebu and all PH." data-tl="Hotels, resorts, at stays sa Boracay, Palawan, Cebu at buong PH.">Hotels, resorts, at stays sa Boracay, Palawan, Cebu at buong PH.</p><a href="#prices">See Prices →</a></div>
+    <div class="card"><div class="icon">🛂</div><h3>Passport Appointment</h3><p data-en="DFA appointment assistance, requirements, and renewal guide." data-tl="DFA appointment assistance, requirements, at renewal guide.">DFA appointment assistance, requirements, at renewal guide.</p><a href="#prices">See Prices →</a></div>
+    <div class="card"><div class="icon">📋</div><h3>Visa Assistance</h3><p data-en="Visa processing, requirements checklist, and interview tips." data-tl="Visa processing, requirements checklist, at interview tips.">Visa processing, requirements checklist, at interview tips.</p><a href="#prices">See Prices →</a></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Travel Insurance</h3><p data-en="Safe travel coverage for you and your family." data-tl="Safe travel coverage para sa'yo at pamilya mo.">Safe travel coverage para sa'yo at pamilya mo.</p><a href="#prices">See Prices →</a></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages" style="padding-top:0">
+  <h2 data-en="🔥 Best Seller Tour Packages" data-tl="🔥 Best Seller Tour Packages">🔥 Best Seller Tour Packages</h2><p class="sub" data-en="Sulit na, hassle-free pa! Click BOOK - auto-fill sa form." data-tl="Sulit na, hassle-free pa! Click BOOK - auto-fill sa form.">Sulit na, hassle-free pa! Click BOOK - auto-fill sa form.</p>
+  <div class="grid">
+    <div class="card popular"><div class="tag">BEST SELLER -20%</div><div class="icon">🏖️</div><h3>Boracay 3D2N</h3><div class="price"><span class="old-price">₱4,399</span> ₱3,499 <small>/ pax</small></div><ul class="list"><li>Hotel + Breakfast</li><li>Island Hopping with Lunch</li><li>Airport Transfer</li><li>Free Paraw Sailing Photo</li></ul><button class="btn" style="margin-top:15px" onclick="selectPackage('Boracay 3D2N - ₱3499')">BOOK THIS PACKAGE</button></div>
+    <div class="card"><div class="icon">🏝️</div><h3>Palawan El Nido 3D2N</h3><div class="price">₱4,999 <small>/ pax</small></div><ul class="list"><li>Hotel + Breakfast</li><li>Tour A Island Hopping</li><li>Van Transfer</li><li>Environmental Fee Included</li></ul><button class="btn btn-blue" style="margin-top:15px" onclick="selectPackage('Palawan El Nido 3D2N - ₱4999')">BOOK THIS PACKAGE</button></div>
+    <div class="card"><div class="icon">🐋</div><h3>Cebu 3D2N</h3><div class="price">₱2,999 <small>/ pax</small></div><ul class="list"><li>Hotel + Breakfast</li><li>Oslob Whale Shark</li><li>Kawasan Falls</li><li>City Tour</li></ul><button class="btn btn-blue" style="margin-top:15px" onclick="selectPackage('Cebu 3D2N - ₱2999')">BOOK THIS PACKAGE</button></div>
+    <div class="card"><div class="icon">🌲</div><h3>Baguio 2D1N</h3><div class="price">₱1,999 <small>/ pax</small></div><ul class="list"><li>Van Transfer RT</li><li>Hotel / Transient</li><li>Baguio City Tour</li><li>Strawberry Farm</li></ul><button class="btn btn-blue" style="margin-top:15px" onclick="selectPackage('Baguio 2D1N - ₱1999')">BOOK THIS PACKAGE</button></div>
+    <div class="card"><div class="icon">🏄</div><h3>Siargao 3D2N</h3><div class="price">₱5,499 <small>/ pax</small></div><ul class="list"><li>Hotel + Breakfast</li><li>Tri-Island Tour</li><li>Cloud 9 Surfing</li><li>Airport Transfer</li></ul><button class="btn btn-blue" style="margin-top:15px" onclick="selectPackage('Siargao 3D2N - ₱5499')">BOOK THIS PACKAGE</button></div>
+    <div class="card"><div class="icon">🍫</div><h3>Bohol 3D2N</h3><div class="price">₱3,299 <small>/ pax</small></div><ul class="list"><li>Hotel + Breakfast</li><li>Chocolate Hills</li><li>Tarsier Sanctuary</li><li>Loboc River Cruise</li></ul><button class="btn btn-blue" style="margin-top:15px" onclick="selectPackage('Bohol 3D2N - ₱3299')">BOOK THIS PACKAGE</button></div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section class="section" id="prices" style="padding-top:0">
+  <h2 data-en="💰 Price List & Services" data-tl="💰 Price List at Serbisyo">💰 Price List & Services</h2><p class="sub" data-en="Transparent pricing. No hidden charges." data-tl="Transparent pricing. Walang hidden charges.">Transparent pricing. Walang hidden charges.</p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Service</th><th>Details</th><th>Starting Price</th><th></th></tr>
+    <tr><td>🚢 2GO Booking</td><td>Manila - Cebu / Cagayan / Bacolod / Iloilo</td><td class="price-tag">₱1,100+</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>✈️ Flight Booking</td><td>Domestic - Manila to Boracay / Cebu / Davao</td><td class="price-tag">₱1,299+</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>✈️ Flight Booking</td><td>International - Singapore / HK / Japan / Korea</td><td class="price-tag">₱3,999+</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>🏨 Hotel Booking</td><td>Boracay / Palawan / Cebu - 2 pax per night</td><td class="price-tag">₱1,200+</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>🛂 Passport Appointment</td><td>DFA New / Renewal - Assistance + Appointment</td><td class="price-tag">₱350</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>📋 Visa Assistance</td><td>Tourist Visa - Japan / Korea / US / Schengen</td><td class="price-tag">₱1,500+</td><td><a href="#booking">Book →</a></td></tr>
+    <tr><td>🛡️ Travel Insurance</td><td>Local / International Coverage - 3 to 7 days</td><td class="price-tag">₱250+</td><td><a href="#booking">Book →</a></td></tr>
+  </table></div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery" style="padding-top:0">
+  <h2 data-en="📸 Gallery - Our Happy Travelers" data-tl="📸 Gallery - Aming Masayang Travelers">📸 Gallery - Our Happy Travelers</h2><p class="sub" data-en="Real photos of MVJT clients. You are next!" data-tl="Totoong photos ng mga clients ng MVJT. Ikaw na next!">Totoong photos ng mga clients ng MVJT. Ikaw na next!</p>
+  <div class="gallery">
+    <div style="background-image:url('https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600')"><span>🏖️ Boracay White Beach</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600')"><span>🏝️ Palawan El Nido</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600')"><span>🌅 Boracay Sunset Sailing</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600')"><span>🌲 Baguio</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600')"><span>🐋 Cebu Oslob</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600')"><span>🍫 Bohol Chocolate Hills</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600')"><span>🏨 Hotel & Resort</span></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600')"><span>✈️ Flight Booking</span></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews" style="padding-top:0">
+  <h2 data-en="⭐ What Our Clients Say" data-tl="⭐ Sabi ng Aming Clients">⭐ What Our Clients Say</h2><p class="sub" data-en="Real feedback from real travelers of MVJT" data-tl="Totoong feedback mula sa totoong travelers ng MVJT">Real feedback from real travelers ng MVJT</p>
+  <div class="grid">
+    <div class="testi"><div class="stars">★★★★★</div><p>"Super bait at mabilis mag-reply si MVJT! Yung Boracay trip namin, sila na lahat nag-asikaso. Hassle-free talaga!"</p><div><div class="avatar">MA</div><b>Maria A.</b><br><small>Boracay Trip • March 2026</small></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Nagpa-book ako ng 2GO at flight, ang bilis lang! Legit na legit. Highly recommended!"</p><div><div class="avatar">JR</div><b>Juan R.</b><br><small>2GO + Flight • Cebu</small></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Yung passport appointment ko, sila nag-asikaso. Isang PM lang. Salamat MVJT! Visa ko approved din!"</p><div><div class="avatar">KC</div><b>Karen C.</b><br><small>Passport + Visa • Japan</small></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Family trip namin sa Palawan, sobrang sulit yung package. Hotel maganda, tour guide mabait."</p><div><div class="avatar">DP</div><b>Daniel P.</b><br><small>Palawan Family Trip</small></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"First time ko mag-travel abroad, kinakabahan ako sa visa. Tinulungan ako step-by-step. Approved agad!"</p><div><div class="avatar">SL</div><b>Sarah L.</b><br><small>Korea Visa</small></div></div>
+    <div class="testi"><div class="stars">★★★★★</div><p>"Hotel booking lang sana, pero pati van at tour, sila na nag-book. Sobrang convenient."</p><div><div class="avatar">JM</div><b>Jessa M.</b><br><small>Bohol Trip</small></div></div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="section" id="payment" style="padding-top:0">
+  <h2 data-en="💳 How to Pay" data-tl="💳 Paano Magbayad">💳 How to Pay</h2><p class="sub" data-en="Easy payment! Send proof to our Messenger." data-tl="Madali lang magbayad! Send proof sa Messenger namin.">Madali lang magbayad! Send proof of payment sa Messenger namin.</p>
+  <div class="pay-grid">
+    <div class="pay-card gc"><div style="font-size:40px">📱</div><h3 style="color:#007dfe;margin:10px 0">GCash</h3><p style="font-size:14px;line-height:1.8">Name: <b>JAVIER OALGNAT MAVICK</b><br>Number: <b>0935 454 8739</b><br><br>1. Open GCash → Send Money<br>2. Send amount + screenshot<br>3. PM screenshot sa FB namin<br><span style="color:#007dfe;font-weight:700">✅ Fastest Confirmation!</span></p><button class="btn" style="background:#007dfe;margin-top:15px" onclick="copyText('09354548739')">COPY GCASH NUMBER</button></div>
+    <div class="pay-card bank"><div style="font-size:40px">🏦</div><h3 style="color:#00a651;margin:10px 0">Bank Transfer</h3><p style="font-size:14px;line-height:1.8"><b>BDO / BPI / UnionBank / Metrobank</b><br>Account Name: <b>MVJT TRAVEL AND TOURS</b><br>Account No: <b>Palitan mo dito</b><br><br>1. Transfer via bank app<br>2. Screenshot receipt<br>3. PM screenshot sa FB<br><span style="color:#00a651;font-weight:700">✅ For Large Payments</span></p><button class="btn btn-green" style="margin-top:15px" onclick="alert('Palitan mo ng totoong bank account number mo sa code!')">VIEW BANK DETAILS</button></div>
+  </div>
+  <div style="background:#fff3cd;border:1px solid #ffe69c;border-radius:14px;padding:18px;margin-top:20px;text-align:center;font-size:14px">⚠️ <b>IMPORTANT:</b> Mag-downpayment lang ng 50% para ma-reserve slot mo. Full payment 3 days before travel. Always hingi ng receipt. Walang ibang GCash number kami kundi 09354548739 lang!</div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking" style="padding-top:0">
+  <div class="booking">
+    <div>
+      <h2 data-en="Book Online Now!" data-tl="Mag-Book Online Na!">Book Online Now!</h2>
+      <p style="margin:15px 0;line-height:1.7" data-en="Fill up the form, we will handle the rest!" data-tl="Fill-up mo lang form, kami na bahala!">Fill-up mo lang form, kami na bahala!<br><br>📩 FB: <b>Javier Oalgnat Mavick</b><br>📞 Contact: <b>09354548739</b><br>🌐 Website: <b>mvjttravelandtours.com</b><br><br>✅ Legit & Trusted<br>✅ Fast Confirmation<br>✅ Affordable Packages<br>✅ 1000+ Happy Travelers</p>
+      <div style="background:rgba(255,255,255,.15);padding:15px;border-radius:12px;margin-top:15px"><b>⏰ Paano mag-book?</b><br>1. Piliin service / package<br>2. Fill-up form<br>3. Click SEND - diretso sa Messenger<br>4. Bayad via GCash / Bank<br>5. Hintayin confirmation - Done!</div>
+      <p style="font-size:13px;margin-top:15px">Total Bookings Today: <b id="bookingCount">27</b> | <span style="color:#7CFC00">● 5 slots left for Boracay this week</span></p>
+    </div>
+    <form onsubmit="sendBooking(event)">
+      <label>Full Name *</label><input id="name" required placeholder="Juan Dela Cruz">
+      <label>Service / Package *</label>
+      <select id="service"><option>Boracay 3D2N - ₱3499</option><option>Palawan El Nido 3D2N - ₱4999</option><option>Cebu 3D2N - ₱2999</option><option>Baguio 2D1N - ₱1999</option><option>Siargao 3D2N - ₱5499</option><option>Bohol 3D2N - ₱3299</option><option>Flight Booking</option><option>2GO Booking</option><option>Hotel Booking</option><option>Passport Appointment</option><option>Visa Assistance</option><option>Travel Insurance</option></select>
+      <label>Travel Date</label><input id="date" type="date">
+      <label>No. of Pax</label><input id="pax" type="number" value="2" min="1" onchange="calcTotal()">
+      <label>Payment Method</label><select id="payment"><option>GCash</option><option>Bank Transfer - BDO</option><option>Bank Transfer - BPI</option><option>Cash - Meet Up</option></select>
+      <label>Destination / Details</label><input id="dest" placeholder="Ex: Boracay - Dec 20 - 2 pax">
+      <label>Contact No. / FB Name *</label><input id="contact" required placeholder="09XX XXX XXXX">
+      <div style="background:rgba(255,255,255,.15);padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px">Estimated Total: <b id="totalDisplay">₱6,998</b> <small>(Downpayment 50%: <b id="dpDisplay">₱3,499</b>)</small></div>
+      <button class="btn" style="width:100%;padding:14px;font-size:16px" type="submit">SEND BOOKING REQUEST →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <h3>MVJT TRAVEL AND TOURS</h3>
+  <p style="margin:10px 0">FB: Javier Oalgnat Mavick | Contact No. 09354548739 | mvjttravelandtours.com</p>
+  <p style="font-size:12px;opacity:.7">© 2026 MVJT Travel and Tours. All Rights Reserved. | 2GO • Flight • Hotel • Passport • Visa • Insurance</p>
+  <p style="font-size:12px;margin-top:10px"><a href="#" onclick="openAdmin();return false;" style="color:#ffb347">Admin Login</a> | <button onclick="toggleLang()" style="background:none;border:none;color:#ffb347;cursor:pointer">🇵🇭 Tagalog / English</button></p>
+</footer>
+
+<!-- LIVE CHAT -->
+<div class="chat-btn" onclick="toggleChat()">💬<span class="dot"></span></div>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <div class="ava">M</div>
+    <div style="flex:1"><b>MVJT Travel and Tours</b><br><small style="color:#7CFC00">● Online - Replies in ~5 mins</small></div>
+    <span style="cursor:pointer;font-size:20px" onclick="toggleChat()">×</span>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hello! 👋 Welcome sa MVJT Travel and Tours! Saan mo gusto mag-travel? Boracay? Palawan? Cebu?<small>MVJT • Just now</small></div>
+    <div class="msg bot">Pwede ka mag-book ng: ✈️ Flight, 🚢 2GO, 🏨 Hotel, 🛂 Passport, 📋 Visa, 🛡️ Insurance<small>MVJT • Just now</small></div>
+  </div>
+  <div class="quick-btns">
+    <button onclick="quickChat('Magkano Boracay package?')">💰 Boracay Price?</button>
+    <button onclick="quickChat('Gusto ko mag-book ng flight')">✈️ Book Flight</button>
+    <button onclick="quickChat('Paano magbayad via GCash?')">📱 GCash Payment</button>
+    <button onclick="quickChat('Passport appointment please')">🛂 Passport</button>
+  </div>
+  <div class="chat-input"><input id="chatInput" placeholder="Type message..." onkeypress="if(event.key==='Enter') sendChat()"><button onclick="sendChat()">➤</button></div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeAdmin()">×</span>
+    <div id="loginBox">
+      <h2 style="color:#0b3d91;text-align:left">🔐 Admin Login</h2>
+      <p style="color:#666;margin:10px 0">Para sa MVJT owner lang. Demo password: <b>mvjt123</b></p>
+      <label style="font-weight:700;font-size:13px">Username</label><input id="adminUser" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px" value="mvjt_admin">
+      <label style="font-weight:700;font-size:13px">Password</label><input id="adminPass" type="password" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px" value="mvjt123">
+      <button class="btn" style="width:100%;padding:13px" onclick="loginAdmin()">LOGIN TO DASHBOARD</button>
+    </div>
+    <div id="dashboardBox" style="display:none">
+      <h2 style="color:#0b3d91;text-align:left">📊 MVJT Admin Dashboard</h2>
+      <p style="color:#666">Welcome back, Admin!</p>
+      <div class="stat-grid">
+        <div class="stat"><b>₱48,500</b><span>Total Sales This Month</span></div>
+        <div class="stat"><b>27</b><span>Total Bookings</span></div>
+        <div class="stat"><b>12</b><span>Pending</span></div>
+        <div class="stat"><b>15</b><span>Confirmed</span></div>
+      </div>
+      <h3 style="color:#0b3d91;margin:20px 0 10px">Recent Bookings</h3>
+      <div style="overflow-x:auto"><table>
+        <tr><th>Client</th><th>Package</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+        <tr><td>Maria A.</td><td>Boracay 3D2N</td><td>Dec 20, 2026</td><td>₱6,998</td><td><span class="badge-status confirmed">CONFIRMED</span></td></tr>
+        <tr><td>Juan R.</td><td>2GO - Manila to Cebu</td><td>Dec 18, 2026</td><td>₱2,200</td><td><span class="badge-status paid">PAID</span></td></tr>
+        <tr><td>Karen C.</td><td>Japan Visa</td><td>Jan 10, 2027</td><td>₱1,500</td><td><span class="badge-status pending">PENDING</span></td></tr>
+        <tr><td>Daniel P.</td><td>Palawan 3D2N</td><td>Dec 28, 2026</td><td>₱9,998</td><td><span class="badge-status confirmed">CONFIRMED</span></td></tr>
+      </table></div>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-green" onclick="alert('I-export mo bookings mo - copy mo table sa Excel!')">📥 EXPORT TO EXCEL</button>
+        <button class="btn btn-blue" onclick="alert('Add new booking - PM lang client sa Messenger!')">+ ADD BOOKING</button>
+        <button class="btn" style="background:#666" onclick="logoutAdmin()">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var prices = {"Boracay 3D2N - ₱3499":3499,"Palawan El Nido 3D2N - ₱4999":4999,"Cebu 3D2N - ₱2999":2999,"Baguio 2D1N - ₱1999":1999,"Siargao 3D2N - ₱5499":5499,"Bohol 3D2N - ₱3299":3299};
+var currentLang = 'en';
+// --- LANGUAGE TOGGLE ---
+function toggleLang(){
+  currentLang = currentLang==='en' ? 'tl' : 'en';
+  document.getElementById('langBtn').innerText = currentLang==='en' ? '🇵🇭 TAGALOG' : '🇺🇸 ENGLISH';
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    el.innerText = currentLang==='en' ? el.getAttribute('data-en') : el.getAttribute('data-tl');
+  });
+  // Update chat greeting
+  if(currentLang==='tl') botReply("Naka-Tagalog mode na tayo! 😊 Ano gusto mo i-book? Boracay? Flight? 2GO?");
+  else botReply("Switched to English mode! 😊 What do you want to book? Boracay? Flight? 2GO?");
+}
+// --- COUNTDOWN - Promo ends 2 days + 14 hours from now, auto-reset ---
+var promoEnd = new Date(); promoEnd.setDate(promoEnd.getDate()+2); promoEnd.setHours(promoEnd.getHours()+14); promoEnd.setMinutes(promoEnd.getMinutes()+32);
+function updateCountdown(){
+  var now = new Date(); var diff = promoEnd - now;
+  if(diff<=0){ promoEnd = new Date(); promoEnd.setDate(promoEnd.getDate()+2); diff = promoEnd - now; }
+  var d = Math.floor(diff/(1000*60*60*24));
+  var h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  var m = Math.floor((diff%(1000*60*60))/(1000*60));
+  var s = Math.floor((diff%(1000*60))/1000);
+  document.getElementById('cdDays').innerText = String(d).padStart(2,'0');
+  document.getElementById('cdHours').innerText = String(h).padStart(2,'0');
+  document.getElementById('cdMins').innerText = String(m).padStart(2,'0');
+  document.getElementById('cdSecs').innerText = String(s).padStart(2,'0');
+  document.getElementById('promoCountdown').innerText = String(d).padStart(2,'0')+" : "+String(h).padStart(2,'0')+" : "+String(m).padStart(2,'0')+" : "+String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000); updateCountdown();
+// --- BOOKING ---
+function selectPackage(pkg){ document.getElementById('service').value=pkg; calcTotal(); document.getElementById('booking').scrollIntoView({behavior:'smooth'}); }
+function calcTotal(){
+  var svc=document.getElementById('service').value; var pax=parseInt(document.getElementById('pax').value)||1; var per=prices[svc]||0;
+  if(per>0){ var total=per*pax; document.getElementById('totalDisplay').innerText="₱"+total.toLocaleString(); document.getElementById('dpDisplay').innerText="₱"+Math.round(total/2).toLocaleString(); }
+  else{ document.getElementById('totalDisplay').innerText="PM for Quote"; document.getElementById('dpDisplay').innerText="PM for Quote"; }
+}
+document.getElementById('service').addEventListener('change',calcTotal); calcTotal();
+function copyText(t){ navigator.clipboard.writeText(t); alert("Copied: "+t+" - Paste mo sa GCash mo!"); }
+function sendBooking(e){
+  e.preventDefault();
+  var name=document.getElementById('name').value; var service=document.getElementById('service').value; var date=document.getElementById('date').value; var pax=document.getElementById('pax').value; var pay=document.getElementById('payment').value; var dest=document.getElementById('dest').value; var contact=document.getElementById('contact').value; var total=document.getElementById('totalDisplay').innerText;
+  var msg = "Hello MVJT! Gusto ko mag-book.\nName: "+name+"\nService/Package: "+service+"\nDate: "+date+"\nPax: "+pax+"\nPayment: "+pay+"\nTotal: "+total+"\nDetails: "+dest+"\nContact: "+contact;
+  window.open("https://m.me/javier.oalgnat.mavick?text="+encodeURIComponent(msg), "_blank");
+  alert("Salamat "+name+"! Na-redirect ka na sa Messenger. Bayad via "+pay+" - GCash: 09354548739");
+}
+// --- LIVE CHAT ---
+function toggleChat(){ document.getElementById('chatBox').classList.toggle('open'); }
+function botReply(text){
+  var body=document.getElementById('chatBody');
+  var div=document.createElement('div'); div.className='msg bot'; div.innerHTML=text+"<small>MVJT • Just now</small>";
+  body.appendChild(div); body.scrollTop=body.scrollHeight;
+}
+function userMsg(text){
+  var body=document.getElementById('chatBody');
+  var div=document.createElement('div'); div.className='msg user'; div.innerHTML=text+"<small>You • Just now</small>";
+  body.appendChild(div); body.scrollTop=body.scrollHeight;
+}
+function quickChat(text){ userMsg(text); setTimeout(function(){ autoReply(text); },800); }
+function sendChat(){
+  var input=document.getElementById('chatInput'); var text=input.value.trim(); if(!text) return;
+  userMsg(text); input.value=''; setTimeout(function(){ autoReply(text); },800);
+}
+function autoReply(text){
+  var t=text.toLowerCase();
+  if(t.includes('boracay')||t.includes('price')||t.includes('magkano')){
+    botReply("Boracay 3D2N namin ngayon <b>₱3,499/pax</b> lang! (from ₱4,399) - may Hotel + Breakfast + Island Hopping + Transfer na! 🔥 Promo ends in 2 days! Gusto mo i-reserve ko slot mo? Click BOOK THIS PACKAGE sa taas! 🏖️");
+  } else if(t.includes('flight')){
+    botReply("Yes! Nagbu-book kami ng flight ✈️ Domestic from ₱1,299+ at International from ₱3,999+. Saan ka pupunta at kailan? Fill-up mo booking form sa baba para ma-check ko price! 😊");
+  } else if(t.includes('2go')||t.includes('ferry')||t.includes('barko')){
+    botReply("Yes! 2GO Booking meron kami 🚢 Manila-Cebu, Cagayan, Bacolod, Iloilo from ₱1,100+. Anong route at date mo?");
+  } else if(t.includes('gcash')||t.includes('bayad')||t.includes('payment')||t.includes('bayaran')){
+    botReply("Madali lang magbayad! 📱 GCash: <b>09354548739</b> - Name: JAVIER OALGNAT MAVICK. Send mo lang amount + screenshot sa Messenger namin. Downpayment 50% lang para ma-reserve! ✅");
+  } else if(t.includes('passport')){
+    botReply("Yes! Passport Appointment assistance ₱350 lang 🛂 DFA New / Renewal. Kailan mo gusto magpa-appointment? PM mo lang full name + birthdate mo.");
+  } else if(t.includes('visa')){
+    botReply("Yes! Visa Assistance from ₱1,500+ 📋 Japan, Korea, US, Schengen. Anong bansa target mo? Tutulungan kita sa requirements step-by-step!");
+  } else if(t.includes('hotel')){
+    botReply("Yes! Hotel Booking from ₱1,200/night 🏨 Boracay, Palawan, Cebu at buong PH. Saan at kailan ka mag-stay? Ilang pax?");
+  } else if(t.includes('hello')||t.includes('hi')||t.includes('hey')){
+    botReply("Hello! 👋 Welcome sa MVJT! Saan tayo? Boracay? Palawan? Cebu? O magpa-book ka ng flight / 2GO / passport?");
+  } else {
+    botReply("Salamat sa message! 😊 Para mas mabilis, PM ka diretso sa FB namin: <b>Javier Oalgnat Mavick</b> o tawag sa <b>09354548739</b>. O kaya fill-up mo booking form sa baba, kami na bahala! Gusto mo ba mag-book ng Boracay, Flight, o 2GO?");
+  }
+}
+// Auto-open chat after 5 seconds
+setTimeout(function(){ if(!document.getElementById('chatBox').classList.contains('open')){ document.getElementById('chatBox').classList.add('open'); } },5000);
+// --- ADMIN ---
+function openAdmin(){ document.getElementById('adminModal').classList.add('open'); }
+function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
+function loginAdmin(){
+  var p=document.getElementById('adminPass').value;
+  if(p==="mvjt123"){ document.getElementById('loginBox').style.display='none'; document.getElementById('dashboardBox').style.display='block'; }
+  else alert("Mali password! Demo password: mvjt123");
+}
+function logoutAdmin(){ document.getElementById('loginBox').style.display='block'; document.getElementById('dashboardBox').style.display='none'; closeAdmin(); }
+</script>
+</body>
+</html>
